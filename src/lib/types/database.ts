@@ -19,7 +19,7 @@ export interface BorrowRequest {
   department: string;
   book_id: string;
   borrow_date: string;
-  status: "pending" | "approved" | "rejected" | "delivered";
+  status: "pending" | "rejected" | "delivered";
   created_at: string;
   book?: Book;
   book_title?: string;

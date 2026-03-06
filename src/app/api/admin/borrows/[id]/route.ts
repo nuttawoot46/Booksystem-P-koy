@@ -10,7 +10,7 @@ export async function PUT(
     const body = await request.json();
     const { status } = body;
 
-    if (!["pending", "approved", "rejected", "delivered"].includes(status)) {
+    if (!["pending", "rejected", "delivered"].includes(status)) {
       return NextResponse.json({ error: "สถานะไม่ถูกต้อง" }, { status: 400 });
     }
 

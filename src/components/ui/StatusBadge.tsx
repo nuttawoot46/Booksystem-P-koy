@@ -1,6 +1,5 @@
 const statusConfig: Record<string, { color: string; label: string }> = {
   pending: { color: "blue", label: "รอดำเนินการ" },
-  approved: { color: "green", label: "อนุมัติแล้ว" },
   rejected: { color: "red", label: "ปฏิเสธ" },
   delivered: { color: "green", label: "จัดส่งสำเร็จ" },
 };

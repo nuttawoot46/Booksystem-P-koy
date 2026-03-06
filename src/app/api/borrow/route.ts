@@ -27,6 +27,27 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "หนังสือหมดสต็อก" }, { status: 400 });
     }
 
+    // Check 1 book per person per month (exclude rejected)
+    const borrowMonth = borrow_date.substring(0, 7); // "YYYY-MM"
+    const monthStart = `${borrowMonth}-01`;
+    const [y, m] = borrowMonth.split("-").map(Number);
+    const nextMonth = m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, "0")}-01`;
+
+    const { count } = await supabase
+      .from("borrow_requests")
+      .select("id", { count: "exact", head: true })
+      .eq("borrower_name", borrower_name)
+      .neq("status", "rejected")
+      .gte("borrow_date", monthStart)
+      .lt("borrow_date", nextMonth);
+
+    if (count && count >= 1) {
+      return NextResponse.json(
+        { error: "คุณเบิกหนังสือได้ 1 เล่มต่อเดือนเท่านั้น" },
+        { status: 400 }
+      );
+    }
+
     // Create borrow request
     const { error } = await supabase.from("borrow_requests").insert({
       borrower_name,

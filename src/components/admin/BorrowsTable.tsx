@@ -55,7 +55,6 @@ export function BorrowsTable() {
     const headers = ["ผู้ยืม", "แผนก", "ชื่อหนังสือ", "วันที่เบิก", "สถานะ"];
     const statusMap: Record<string, string> = {
       pending: "รอดำเนินการ",
-      approved: "อนุมัติแล้ว",
       rejected: "ปฏิเสธ",
       delivered: "จัดส่งสำเร็จ",
     };
