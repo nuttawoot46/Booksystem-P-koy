@@ -37,9 +37,9 @@ export async function PUT(
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
-    // If changing to delivered, decrement stock
-    if (status === "delivered" && borrow.status !== "delivered") {
-      await supabase.rpc("decrement_book_stock", { book_uuid: borrow.book_id });
+    // If rejected, restore stock (since it was decremented on borrow)
+    if (status === "rejected" && borrow.status !== "rejected") {
+      await supabase.rpc("increment_book_stock", { book_uuid: borrow.book_id });
     }
 
     return NextResponse.json({ success: true });

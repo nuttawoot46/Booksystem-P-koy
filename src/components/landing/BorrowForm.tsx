@@ -16,6 +16,7 @@ export function BorrowForm({ selectedBook }: BorrowFormProps) {
   const [borrowDate, setBorrowDate] = useState(new Date().toISOString().split("T")[0]);
   const [loading, setLoading] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: "success" | "error" } | null>(null);
+  const [showSuccess, setShowSuccess] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -46,8 +47,9 @@ export function BorrowForm({ selectedBook }: BorrowFormProps) {
       });
       const data = await res.json();
       if (res.ok) {
-        setToast({ message: "ลงทะเบียนเบิกหนังสือสำเร็จ!", type: "success" });
+        setShowSuccess(true);
         setBorrowerName("");
+        setDepartment("");
       } else {
         setToast({ message: data.error || "เกิดข้อผิดพลาด", type: "error" });
       }
@@ -132,6 +134,26 @@ export function BorrowForm({ selectedBook }: BorrowFormProps) {
       </form>
       {toast && (
         <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />
+      )}
+
+      {showSuccess && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+          <div className="bg-white rounded-[16px] shadow-2xl p-8 max-w-sm w-full mx-4 text-center animate-in fade-in zoom-in duration-200">
+            <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+              <span className="material-symbols-outlined FILL-1 text-green-500 text-4xl">check_circle</span>
+            </div>
+            <h3 className="text-xl font-bold text-black-500 mb-2">เบิกหนังสือสำเร็จ!</h3>
+            <p className="text-grey-500 text-sm mb-6">
+              รายการเบิกหนังสือของคุณถูกส่งเรียบร้อยแล้ว<br />กรุณารอการอนุมัติจากผู้ดูแลระบบ
+            </p>
+            <button
+              onClick={() => setShowSuccess(false)}
+              className="w-full bg-primary hover:bg-primary-600 text-white font-bold py-3 rounded-[10px] transition-colors"
+            >
+              ตกลง
+            </button>
+          </div>
+        </div>
       )}
     </div>
   );

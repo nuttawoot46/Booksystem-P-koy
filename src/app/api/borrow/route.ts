@@ -40,6 +40,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
+    // Decrement stock immediately
+    await supabase.rpc("decrement_book_stock", { book_uuid: book_id });
+
     return NextResponse.json({ success: true, message: "ลงทะเบียนเบิกสำเร็จ" });
   } catch {
     return NextResponse.json({ error: "เกิดข้อผิดพลาด" }, { status: 500 });
